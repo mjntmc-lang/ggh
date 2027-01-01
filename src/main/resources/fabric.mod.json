@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "combo",
+  "version": "1.0.1",
+  "name": "Combo Menu (Singleplayer)",
+  "environment": "client",
+  "entrypoints": { "client": ["combo.ComboMod"] },
+  "mixins": ["combo.mixins.json"],
+  "depends": { "minecraft": "~26.4", "fabricloader": ">=0.20.1", "fabric-api": "*" }
+}
