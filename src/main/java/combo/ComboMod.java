@@ -43,7 +43,7 @@ public class ComboMod implements ClientModInitializer {
             if (singleplayer && stunSlam && target == null
                     && player instanceof ServerPlayer sp
                     && entity instanceof LivingEntity living
-                    && sp.getMainHandItem().getItem() instanceof AxeItem
+                    && sp.getMainHandItem().is(net.minecraft.tags.ItemTags.AXES)
                     && (living.isBlocking() || sp.fallDistance > 1.5)) {
                 attacker = sp;
                 target = living;
@@ -58,7 +58,6 @@ public class ComboMod implements ClientModInitializer {
             if (target == null || --wait > 0) return;
             if (singleplayer && target.isAlive() && attacker.distanceTo(target) < 4.5F) {
                 if (attacker.getMainHandItem().getItem() == Items.MACE) {
-                    target.invulnerableTime = 0;
                     attacker.attack(target);
                 } else if (selectMace()) {
                     wait = 1; // hit next tick, once the mace's stats apply
